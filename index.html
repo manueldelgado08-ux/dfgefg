@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Snake - Juego clásico</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <h1>Cortejo Nazareno</h1>
+    <p class="subtitle">Una versión temática de Snake — Semana Santa en Sevilla</p>
+    <div id="hud">
+      <div>
+        <span id="score">Iglesias visitadas: 0</span>
+        <span id="user-label" style="margin-left:12px;color:#d8c6a0">No autenticado</span>
+      </div>
+      <div>
+        <button id="sign-in-btn">Entrar con Google</button>
+        <button id="sign-out-btn" style="display:none">Salir</button>
+        <button id="restart-btn">Reiniciar</button>
+      </div>
+    </div>
+    <div class="play-area">
+      <div class="left">
+        <div class="canvas-wrap">
+          <canvas id="game-canvas" width="720" height="480" aria-label="Canvas del juego Cortejo Nazareno"></canvas>
+
+          <div id="overlay" class="hidden">
+            <div id="overlay-content">
+              <h2>El cortejo ha terminado su estación de penitencia</h2>
+              <p id="final-score">Iglesias visitadas: 0</p>
+              <button id="overlay-restart">Volver a salir</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="controls">Controles: ← ↑ → ↓ o WASD. Presiona R para reiniciar.</p>
+        <p class="notes">Noche de procesión: faroles y cirios. Velocidad aumenta con las visitas.</p>
+      </div>
+
+      <aside class="right">
+        <div id="leaderboard" class="leaderboard card">
+          <div class="lb-header">
+            <h3>Ranking - Iglesias visitadas</h3>
+            <button id="refresh-leaderboard">Refrescar</button>
+          </div>
+          <ol id="leaderboard-list">
+            <li>Cargando...</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Firebase SDKs: reemplaza con versiones actuales si lo deseas -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    // Inicializa auth cuando los scripts de Firebase estén disponibles
+    try { initAuth(); } catch (e) { console.warn('initAuth error', e); }
+  </script>
+
+  <script src="game.js"></script>
+</body>
+</html>
